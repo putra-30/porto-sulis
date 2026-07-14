@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sulistiyono — Network &amp; Systems Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0A1622;
+    --bg-alt: #0D1B29;
+    --panel: #101F30;
+    --panel-2: #0C1826;
+    --grid-line: rgba(79, 209, 197, 0.07);
+    --border: rgba(148, 187, 205, 0.16);
+    --border-strong: rgba(148, 187, 205, 0.32);
+    --text: #E7EEF2;
+    --text-dim: #8CA1AF;
+    --text-faint: #5B717E;
+    --cyan: #4FD1C5;
+    --cyan-dim: rgba(79, 209, 197, 0.14);
+    --amber: #F2A93B;
+    --amber-dim: rgba(242, 169, 59, 0.14);
+    --danger: #E2685A;
+    --mono: 'JetBrains Mono', ui-monospace, monospace;
+    --display: 'Space Grotesk', sans-serif;
+  }
+
+  *{ box-sizing: border-box; margin:0; padding:0; }
+  html{ scroll-behavior: smooth; }
+
+  body{
+    background:
+      linear-gradient(var(--grid-line) 1px, transparent 1px) 0 0/44px 44px,
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px) 0 0/44px 44px,
+      radial-gradient(ellipse 80% 60% at 50% -10%, rgba(79,209,197,0.08), transparent),
+      var(--bg);
+    color: var(--text);
+    font-family: var(--display);
+    line-height: 1.5;
+    min-height: 100vh;
+  }
+
+  a{ color: inherit; text-decoration: none; }
+  ::selection{ background: var(--cyan); color: #06131A; }
+
+  .wrap{ max-width: 1120px; margin: 0 auto; padding: 0 28px; }
+
+  .eyebrow{
+    font-family: var(--mono);
+    font-size: 12.5px;
+    letter-spacing: 0.12em;
+    color: var(--cyan);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+    text-transform: uppercase;
+  }
+  .eyebrow::before{ content:"//"; color: var(--text-faint); }
+  .eyebrow .idx{
+    margin-left: auto;
+    color: var(--text-faint);
+    font-size: 11px;
+  }
+
+  /* ===== NAV ===== */
+  header.nav{
+    position: sticky; top:0; z-index: 50;
+    background: rgba(10,22,34,0.82);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+  header.nav .wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    height: 64px;
+  }
+  .logo{
+    font-family: var(--mono); font-weight:600; font-size:14.5px;
+    color: var(--text); letter-spacing: 0.02em;
+    display:flex; align-items:center; gap: 8px;
+  }
+  .logo .dot{
+    width:7px; height:7px; border-radius:50%;
+    background: var(--cyan);
+    box-shadow: 0 0 0 3px var(--cyan-dim);
+  }
+  .logo .cursor{
+    display:inline-block; width:7px; height:15px; background:var(--amber);
+    animation: blink 1.1s steps(1) infinite;
+    margin-left: 2px;
+  }
+  @keyframes blink{ 50%{ opacity:0; } }
+
+  nav.links{ display:flex; gap: 26px; font-family: var(--mono); font-size: 12.5px; }
+  nav.links a{ color: var(--text-dim); transition: color .15s; white-space:nowrap; }
+  nav.links a:hover{ color: var(--cyan); }
+  .navToggle{ display:none; }
+
+  /* ===== HERO ===== */
+  .hero{ padding: 84px 0 70px; }
+  .hero .grid{
+    display:grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 56px;
+    align-items: center;
+  }
+  .status-line{
+    font-family: var(--mono); font-size: 12.5px; color: var(--text-dim);
+    display:flex; align-items:center; gap:8px; margin-bottom: 22px;
+  }
+  .status-line .pulse{
+    width:8px; height:8px; border-radius:50%; background:#3FDD8E;
+    box-shadow: 0 0 0 0 rgba(63,221,142,0.6);
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse{
+    0%{ box-shadow: 0 0 0 0 rgba(63,221,142,0.55); }
+    70%{ box-shadow: 0 0 0 8px rgba(63,221,142,0); }
+    100%{ box-shadow: 0 0 0 0 rgba(63,221,142,0); }
+  }
+  .whoami{
+    font-family: var(--mono); font-size: 13px; color: var(--text-faint);
+    margin-bottom: 10px;
+  }
+  .whoami span{ color: var(--amber); }
+
+  h1.name{
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: clamp(2.6rem, 5.5vw, 4.2rem);
+    letter-spacing: -0.02em;
+    line-height: 1.02;
+    margin-bottom: 14px;
+  }
+  .role{
+    font-family: var(--mono);
+    color: var(--cyan);
+    font-size: 15px;
+    margin-bottom: 22px;
+    letter-spacing: 0.01em;
+  }
+  .tagline{
+    color: var(--text-dim);
+    font-size: 15.5px;
+    max-width: 52ch;
+    margin-bottom: 30px;
+  }
+
+  .field-list{
+    display:flex; flex-direction:column; gap:9px;
+    font-family: var(--mono); font-size: 12.8px;
+    margin-bottom: 32px;
+    border-left: 2px solid var(--border);
+    padding-left: 16px;
+  }
+  .field-list div{ color: var(--text-dim); }
+  .field-list span.key{ color: var(--text-faint); }
+  .field-list span.val{ color: var(--text); }
+
+  .cta-row{ display:flex; gap:14px; flex-wrap:wrap; }
+  .btn{
+    font-family: var(--mono);
+    font-size: 13px;
+    padding: 12px 22px;
+    border-radius: 3px;
+    border: 1px solid var(--border-strong);
+    transition: all .15s ease;
+    display:inline-flex; align-items:center; gap:8px;
+  }
+  .btn.primary{
+    background: var(--cyan); color:#06131A; border-color: var(--cyan);
+    font-weight:600;
+  }
+  .btn.primary:hover{ background:#6EE0D5; }
+  .btn.ghost{ color: var(--text); }
+  .btn.ghost:hover{ border-color: var(--cyan); color: var(--cyan); }
+
+  /* photo device frame */
+  .device{
+    position:relative;
+    border: 1px solid var(--border-strong);
+    background: var(--panel);
+    border-radius: 6px;
+    padding: 14px;
+  }
+  .device-head{
+    display:flex; justify-content:space-between; align-items:center;
+    font-family: var(--mono); font-size: 10.5px; color: var(--text-faint);
+    margin-bottom: 10px; letter-spacing: 0.05em;
+  }
+  .device-head .live{
+    color: #3FDD8E; display:flex; align-items:center; gap:6px;
+  }
+  .device-head .live::before{
+    content:""; width:6px; height:6px; border-radius:50%; background:#3FDD8E;
+  }
+  .frame-photo{
+    position:relative;
+    border-radius: 3px;
+    overflow:hidden;
+    aspect-ratio: 4/5;
+    background: #0B1A28;
+    border: 1px solid var(--border);
+  }
+  .frame-photo img{
+    width:100%; height:100%; object-fit:cover; display:block;
+    filter: grayscale(15%) contrast(1.03);
+  }
+  .frame-photo::after{
+    content:"";
+    position:absolute; inset:0;
+    background: repeating-linear-gradient(
+      to bottom, rgba(79,209,197,0.05) 0px, rgba(79,209,197,0.05) 1px,
+      transparent 1px, transparent 4px
+    );
+    pointer-events:none;
+  }
+  .corner{ position:absolute; width:14px; height:14px; border-color: var(--cyan); }
+  .corner.tl{ top:8px; left:8px; border-top:2px solid; border-left:2px solid; }
+  .corner.tr{ top:8px; right:8px; border-top:2px solid; border-right:2px solid; }
+  .corner.bl{ bottom:8px; left:8px; border-bottom:2px solid; border-left:2px solid; }
+  .corner.br{ bottom:8px; right:8px; border-bottom:2px solid; border-right:2px solid; }
+  .device-foot{
+    display:flex; justify-content:space-between;
+    font-family: var(--mono); font-size: 10.5px; color: var(--text-faint);
+    margin-top: 10px;
+  }
+
+  /* ===== SECTION SHELL ===== */
+  section{ padding: 78px 0; border-top: 1px solid var(--border); }
+  .section-head{ margin-bottom: 40px; max-width: 62ch; }
+  h2.section-title{
+    font-family: var(--display); font-weight:700;
+    font-size: clamp(1.6rem, 3vw, 2.1rem);
+    letter-spacing: -0.01em;
+  }
+
+  /* PROFIL */
+  .profil-box{
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--cyan);
+    border-radius: 4px;
+    padding: 30px 32px;
+    font-size: 15.5px;
+    color: var(--text-dim);
+    max-width: 78ch;
+  }
+  .profil-box b{ color: var(--text); font-weight: 600; }
+
+  /* KEAHLIAN */
+  .skills-grid{
+    display:grid; grid-template-columns: repeat(2, 1fr); gap: 18px;
+  }
+  .skill-card{
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 20px 22px;
+    transition: border-color .15s;
+  }
+  .skill-card:hover{ border-color: var(--border-strong); }
+  .skill-top{
+    display:flex; justify-content:space-between; align-items:center;
+    font-family: var(--mono); font-size: 11px; color: var(--text-faint);
+    margin-bottom: 10px;
+  }
+  .skill-top .tag{ color: var(--amber); }
+  .skill-top .up{
+    color:#3FDD8E; display:flex; align-items:center; gap:5px;
+  }
+  .skill-top .up::before{ content:""; width:5px; height:5px; border-radius:50%; background:#3FDD8E; }
+  .skill-card h3{
+    font-family: var(--display); font-size: 17px; font-weight:600;
+    margin-bottom: 8px;
+  }
+  .skill-card p{ color: var(--text-dim); font-size: 13.6px; }
+
+  /* PROJEK - topology */
+  .topology{ position: relative; }
+  .topo-line{
+    position:absolute; left: 21px; top: 14px; bottom: 14px; width:1px;
+    background: repeating-linear-gradient(to bottom, var(--border-strong) 0 6px, transparent 6px 12px);
+  }
+  .project{
+    position:relative; padding-left: 56px; margin-bottom: 34px;
+  }
+  .project:last-child{ margin-bottom:0; }
+  .node{
+    position:absolute; left:0; top:2px;
+    width: 44px; height: 44px; border-radius:50%;
+    background: var(--panel-2); border: 1px solid var(--cyan);
+    display:flex; align-items:center; justify-content:center;
+    font-family: var(--mono); font-size: 11px; color: var(--cyan); font-weight:700;
+    z-index:2;
+  }
+  .project-body{
+    background: var(--panel-2); border: 1px solid var(--border);
+    border-radius: 5px; padding: 20px 22px;
+  }
+  .project-body .p-title{
+    font-family: var(--display); font-size: 16.5px; font-weight:600; margin-bottom:4px;
+  }
+  .project-body .p-sub{
+    font-family: var(--mono); font-size: 11px; color: var(--amber);
+    margin-bottom: 10px; letter-spacing: 0.03em;
+  }
+  .project-body p.desc{ color: var(--text-dim); font-size: 13.8px; }
+
+  /* SERTIFIKAT */
+  .cert-card{
+    display:flex; align-items:center; gap: 22px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 26px 28px;
+    max-width: 620px;
+  }
+  .cert-badge{
+    flex-shrink:0;
+    width:56px; height:56px; border-radius:50%;
+    border: 2px solid var(--amber);
+    display:flex; align-items:center; justify-content:center;
+    font-family: var(--mono); color: var(--amber); font-weight:700; font-size:12px;
+    background: var(--amber-dim);
+  }
+  .cert-info .cert-name{ font-family: var(--display); font-weight:600; font-size:16px; margin-bottom:4px; }
+  .cert-info .cert-issuer{ font-family: var(--mono); font-size:12px; color: var(--text-dim); }
+
+  /* PENDIDIKAN - traceroute */
+  .traceroute{
+    font-family: var(--mono);
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 8px 0;
+  }
+  .hop{
+    display:grid;
+    grid-template-columns: 52px 1fr 100px;
+    align-items:center;
+    gap: 14px;
+    padding: 16px 24px;
+    border-bottom: 1px dashed var(--border);
+    font-size: 13.5px;
+  }
+  .hop:last-child{ border-bottom:none; }
+  .hop .hop-num{ color: var(--cyan); font-weight:700; }
+  .hop .hop-name{ color: var(--text); }
+  .hop .hop-sub{ display:block; color: var(--text-faint); font-size:11.5px; margin-top:2px; }
+  .hop .hop-status{ color: var(--text-faint); text-align:right; font-size:11.5px; }
+  .hop.final .hop-num{ color: var(--amber); }
+  .hop.final .hop-status{ color:#3FDD8E; }
+
+  /* KONTAK / FOOTER */
+  footer{
+    border-top: 1px solid var(--border);
+    padding: 60px 0 34px;
+  }
+  .conf-block{
+    font-family: var(--mono); font-size: 13.5px;
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 26px 30px;
+    max-width: 560px;
+    margin-bottom: 40px;
+  }
+  .conf-block .comment{ color: var(--text-faint); margin-bottom: 14px; }
+  .conf-block .line{ margin-bottom: 8px; }
+  .conf-block .k{ color: var(--cyan); }
+  .conf-block .v{ color: var(--text); }
+  .conf-block .line:last-child{ margin-bottom:0; }
+
+  .foot-bottom{
+    display:flex; justify-content:space-between; align-items:center;
+    font-family: var(--mono); font-size: 11.5px; color: var(--text-faint);
+    flex-wrap:wrap; gap:10px;
+  }
+
+  @media (max-width: 860px){
+    nav.links{ display:none; }
+    .hero .grid{ grid-template-columns: 1fr; }
+    .hero .device{ max-width: 340px; }
+    .skills-grid{ grid-template-columns: 1fr; }
+    .hop{ grid-template-columns: 40px 1fr; }
+    .hop .hop-status{ display:none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <div class="logo"><span class="dot"></span>SULISTIYONO_<span class="cursor"></span></div>
+    <nav class="links">
+      <a href="#profil">/profil</a>
+      <a href="#keahlian">/keahlian</a>
+      <a href="#projek">/projek</a>
+      <a href="#sertifikat">/sertifikat</a>
+      <a href="#pendidikan">/pendidikan</a>
+      <a href="#kontak">/kontak</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" style="border-top:none;">
+  <div class="wrap grid">
+    <div>
+      <div class="status-line"><span class="pulse"></span> STATUS: ONLINE — SIAP KONTRIBUSI</div>
+      <div class="whoami">user@tkj:~$ <span>whoami</span></div>
+      <h1 class="name">Sulistiyono</h1>
+      <div class="role">Teknik Jaringan Komputer &amp; Telekomunikasi — SMK Wikrama Bogor</div>
+      <p class="tagline">Fokus pada jaringan komputer, sistem operasi Linux, dan cloud computing. Terbiasa membangun lab menggunakan Mikrotik, Cisco, dan AWS — disiplin, bertanggung jawab, dan siap belajar hal baru.</p>
+
+      <div class="field-list">
+        <div><span class="key">alamat</span>&nbsp;: <span class="val">Sukabumi Cidahu, Kp. Ciburial, Ds. Babakanjaya</span></div>
+        <div><span class="key">nomor </span>&nbsp;: <span class="val">085710296664</span></div>
+        <div><span class="key">email </span>&nbsp;: <span class="val">sulistiyono@smkwikrama.sch.id</span></div>
+      </div>
+
+      <div class="cta-row">
+        <a href="#projek" class="btn primary">Lihat Projek →</a>
+        <a href="#kontak" class="btn ghost">Hubungi Saya</a>
+      </div>
+    </div>
+
+    <div class="device">
+      <div class="device-head">
+        <span>CAM_01 // ID-BADGE</span>
+        <span class="live">LIVE</span>
+      </div>
+      <div class="frame-photo">
+        <img src="img/image.png" alt="Foto Sulistiyono">
+        <div class="corner tl"></div>
+        <div class="corner tr"></div>
+        <div class="corner bl"></div>
+        <div class="corner br"></div>
+      </div>
+      <div class="device-foot">
+        <span>RES: 4:5</span>
+        <span>NODE: SISWA-01</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROFIL -->
+<section id="profil">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Profil <span class="idx">01</span></div>
+      <h2 class="section-title">Tentang Saya</h2>
+    </div>
+    <div class="profil-box">
+      Siswa <b>SMK WIKRAMA Bogor</b> jurusan Teknik Jaringan Komputer dan Telekomunikasi yang memiliki karakteristik di bidang <b>jaringan komputer</b>, <b>sistem operasi Linux</b>, dan <b>cloud computing</b>. Memiliki pengalaman praktis dalam membangun lab sederhana berbasis Mikrotik, Cisco, dan AWS, serta motivasi tinggi untuk terus belajar, bertanggung jawab, disiplin, dan siap berkontribusi secara pribadi maupun dalam tim sebagai <b>IT Engineer</b>.
+    </div>
+  </div>
+</section>
+
+<!-- KEAHLIAN -->
+<section id="keahlian">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Keahlian <span class="idx">02</span></div>
+      <h2 class="section-title">Modul Kompetensi</h2>
+    </div>
+    <div class="skills-grid">
+
+      <div class="skill-card">
+        <div class="skill-top"><span class="tag">[NET-01]</span><span class="up">UP</span></div>
+        <h3>Networking</h3>
+        <p>Konfigurasi jaringan dasar, IP address, subnetting, routing, DHCP, DNS, dan troubleshooting jaringan.</p>
+      </div>
+
+      <div class="skill-card">
+        <div class="skill-top"><span class="tag">[RTR-02]</span><span class="up">UP</span></div>
+        <h3>Mikrotik</h3>
+        <p>Konfigurasi dasar RouterOS: hotspot, DHCP server, NAT, firewall, dan manajemen user.</p>
+      </div>
+
+      <div class="skill-card">
+        <div class="skill-top"><span class="tag">[SYS-03]</span><span class="up">UP</span></div>
+        <h3>Linux System</h3>
+        <p>Penggunaan sistem operasi Linux, manajemen user, permission, service, dan package management.</p>
+      </div>
+
+      <div class="skill-card">
+        <div class="skill-top"><span class="tag">[CLD-04]</span><span class="up">UP</span></div>
+        <h3>Cloud Computing</h3>
+        <p>Pengelolaan layanan dasar AWS — EC2, IAM, VPC, security group, dan server virtual di cloud.</p>
+      </div>
+
+      <div class="skill-card" style="grid-column: 1 / -1;">
+        <div class="skill-top"><span class="tag">[SSH-05]</span><span class="up">UP</span></div>
+        <h3>SSH &amp; Remote Administration</h3>
+        <p>Penggunaan SSH untuk mengakses serta melakukan konfigurasi dan pengelolaan server Linux dari jarak jauh.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PROJEK -->
+<section id="projek">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Pengalaman / Projek <span class="idx">03</span></div>
+      <h2 class="section-title">Jalur Implementasi</h2>
+    </div>
+
+    <div class="topology">
+      <div class="topo-line"></div>
+
+      <div class="project">
+        <div class="node">01</div>
+        <div class="project-body">
+          <div class="p-title">Linux Server Configuration (Debian 11)</div>
+          <div class="p-sub">SSH · APACHE · FTP · DNS · USER MANAGEMENT</div>
+          <p class="desc">Instalasi dan konfigurasi Debian 11 sebagai server, termasuk konfigurasi SSH, Apache, web server, FTP server, DNS server, manajemen user, dan permission.</p>
+        </div>
+      </div>
+
+      <div class="project">
+        <div class="node">02</div>
+        <div class="project-body">
+          <div class="p-title">Cloud Computing Implementation</div>
+          <div class="p-sub">AWS · VPC · EC2 · ELASTIC IP · SSH</div>
+          <p class="desc">Deployment server virtual menggunakan AWS serta konfigurasi VPC, EC2, security group, elastic IP, dan remote server menggunakan SSH.</p>
+        </div>
+      </div>
+
+      <div class="project">
+        <div class="node">03</div>
+        <div class="project-body">
+          <div class="p-title">Mikrotik Network Configuration</div>
+          <div class="p-sub">ROUTEROS · NAT · FIREWALL · HOTSPOT</div>
+          <p class="desc">Konfigurasi jaringan menggunakan Mikrotik RouterOS, meliputi IP address, DHCP server, NAT, firewall, hotspot, routing, dan user management.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SERTIFIKAT -->
+<section id="sertifikat">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Sertifikat <span class="idx">04</span></div>
+      <h2 class="section-title">Sertifikasi</h2>
+    </div>
+    <div class="cert-card">
+      <div class="cert-badge">CERT</div>
+      <div class="cert-info">
+        <div class="cert-name">Virtual Machine Fundamental</div>
+        <div class="cert-issuer">Diselenggarakan oleh Aguna Course</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PENDIDIKAN -->
+<section id="pendidikan">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Riwayat Pendidikan <span class="idx">05</span></div>
+      <h2 class="section-title">traceroute riwayat_pendidikan</h2>
+    </div>
+
+    <div class="traceroute">
+      <div class="hop">
+        <div class="hop-num">1</div>
+        <div class="hop-name">TK Lestari<span class="hop-sub">Pendidikan anak usia dini</span></div>
+        <div class="hop-status">reached</div>
+      </div>
+      <div class="hop">
+        <div class="hop-num">2</div>
+        <div class="hop-name">SDN 2 Babakan Jaya<span class="hop-sub">Sekolah Dasar</span></div>
+        <div class="hop-status">reached</div>
+      </div>
+      <div class="hop">
+        <div class="hop-num">3</div>
+        <div class="hop-name">SMPIT Unggulan Al-Barokah Madani<span class="hop-sub">Sekolah Menengah Pertama</span></div>
+        <div class="hop-status">reached</div>
+      </div>
+      <div class="hop final">
+        <div class="hop-num">4</div>
+        <div class="hop-name">SMK Wikrama Bogor<span class="hop-sub">Teknik Jaringan Komputer &amp; Telekomunikasi</span></div>
+        <div class="hop-status">● current</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- KONTAK -->
+<footer id="kontak">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Kontak <span class="idx">06</span></div>
+      <h2 class="section-title">Mari Terhubung</h2>
+    </div>
+
+    <div class="conf-block">
+      <div class="comment"># contact.conf</div>
+      <div class="line"><span class="k">nama</span>&nbsp;&nbsp;&nbsp;= <span class="v">"Sulistiyono"</span></div>
+      <div class="line"><span class="k">alamat</span>&nbsp;= <span class="v">"Sukabumi Cidahu, Kp. Ciburial, Ds. Babakanjaya"</span></div>
+      <div class="line"><span class="k">nomor</span>&nbsp;&nbsp;= <span class="v">"085710296664"</span></div>
+      <div class="line"><span class="k">email</span>&nbsp;&nbsp;= <span class="v">"sulistiyono@smkwikrama.sch.id"</span></div>
+    </div>
+
+    <div class="foot-bottom">
+      <span>© 2026 Sulistiyono — TKJ, SMK Wikrama Bogor</span>
+      <span>connection: secure · latency: 0ms</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
